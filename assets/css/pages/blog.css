@@ -51,24 +51,6 @@
   padding: 0;
 }
 
-/* Dùng tên thương hiệu CopiersVN làm watermark phía sau tiêu đề thay cho hình tròn trang trí. */
-/* .cvn-single-hero::before {
-  position: absolute;
-  top: 10%;
-  left: -5px;
-  content: "CopiersVN";
-  pointer-events: none;
-  color: rgba(255, 122, 0, 0.065);
-  font-family: var(--font-sans, sans-serif);
-  font-size: clamp(40px, 10vw, 100px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.065em;
-  white-space: nowrap;
-  user-select: none;
-  transform: translateY(-50%);
-} */
-
 .cvn-single-hero__content {
   min-width: 0;
 }
