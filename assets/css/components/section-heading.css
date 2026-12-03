@@ -1,0 +1,8 @@
+/* H2 và nội dung dẫn ngay sau trong Section chỉ cách nhau 6px trên các trang. */
+.page .section h2:has(+ :is(p, ul, ol)) {
+  margin-bottom: 6px;
+}
+
+.page .section h2 + p {
+  margin-top: 0;
+}

@@ -1,0 +1,100 @@
+/* Chỉ giới hạn chiều cao sau khi JavaScript đã gắn nút điều khiển. */
+[data-taxonomy-description] {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 70px;
+}
+
+[data-taxonomy-description-collapsed="true"] {
+  height: var(--taxonomy-description-collapsed-height, 600px);
+}
+
+/* Chừa chỗ cho nút Xem thêm và Rút gọn bên dưới nội dung dài. */
+.term-description[data-taxonomy-description-overflow="true"],
+.cvn-single-post .entry-content.single-page[data-taxonomy-description-overflow="true"] {
+  padding-bottom: 70px;
+}
+
+[data-taxonomy-description-content] {
+  display: flow-root;
+}
+
+[data-taxonomy-description-content] > :first-child {
+  margin-top: 0;
+}
+
+[data-taxonomy-description-content] > :last-child {
+  margin-bottom: 0;
+}
+
+.div-1794978238200 {
+    position: absolute;
+    z-index: 10;
+    right: 0;
+    bottom: 0px;
+    left: 0;
+    padding: 67px 0 14px;
+    background: linear-gradient(to bottom, transparent, var(--white, #fff) 42%);
+    text-align: center;
+}
+
+.div-1794978238200[hidden] {
+  display: none;
+}
+
+.div-1794978238200 .button-1794978238200 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-width: 130px;
+  height: 38px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 20px;
+  border: 1px solid var(--primary, #ff7a00);
+  border-radius: 999px;
+  background: var(--white, #fff);
+  color: var(--primary, #ff7a00);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.div-1794978238200 .button-1794978238200:hover {
+  background-color: var(--primary, #ff7a00);
+  color: var(--white, #fff);
+}
+
+.div-1794978238200 .button-1794978238200:focus-visible {
+  outline: 2px solid var(--primary, #ff7a00);
+  outline-offset: 3px;
+}
+
+.button-1794978238200::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 6px solid currentColor;
+  border-right: 6px solid transparent;
+  border-left: 6px solid transparent;
+}
+
+.button-1794978238200[aria-expanded="true"]::after {
+  border-top: 0;
+  border-bottom: 6px solid currentColor;
+}
+
+[data-taxonomy-description-collapsed="false"] > .div-1794978238200 {
+  padding-top: 8px;
+  background: var(--white, #fff);
+}
+
+[data-taxonomy-description-overflow="false"] {
+  padding-bottom: 0;
+}

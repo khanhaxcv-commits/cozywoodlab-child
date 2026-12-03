@@ -1,0 +1,16 @@
+/* Không chuyển màu nền qua trong suốt khi nút đổi giữa gradient và màu đơn. */
+body:not(.wp-admin) :is(a, button, input[type="button"], input[type="reset"], input[type="submit"]) {
+  transition-property: color, border-color, box-shadow, opacity, transform !important;
+}
+
+/* Giữ dấu hiệu focus màu thương hiệu, thay outline đen của theme/trình duyệt. */
+body:not(.wp-admin) :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--primary, #ff7a00) !important;
+  outline-offset: 3px;
+}
+
+body:not(.wp-admin) :is(input, select, textarea):is(:focus, :focus-visible) {
+  outline: none !important;
+  border-color: var(--primary, #ff7a00) !important;
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, .16) !important;
+}

@@ -1,0 +1,41 @@
+/*
+ * Bọc icon và ô nhập trong cùng một phần tử có class input-icon-1795800000000.
+ *
+ * HTML
+ * <span class="input-icon-1795800000000"><i class="fa-light fa-phone" aria-hidden="true"></i><input type="tel" name="phone"></span>
+ *
+ * Contact Form 7
+ * <span class="input-icon-1795800000000"><i class="fa-light fa-phone" aria-hidden="true"></i>[tel* your-phone]</span>
+ *
+ * Icon bám theo chiều cao ô nhập để giữ vị trí khi thông báo lỗi xuất hiện bên dưới.
+ */
+.input-icon-1795800000000 {
+  position: relative;
+  display: block;
+}
+
+.input-icon-1795800000000 > i,
+.input-icon-1795800000000 > p > i {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--form-control-height, 46px) / 2 - 10px);
+  inset-inline-start: 14px;
+  margin: 0;
+  color: var(--accent, #ff7800);
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: none;
+  --fa-animation-duration: 3s;
+}
+
+.input-icon-1795800000000 :is(input, select, textarea) {
+  margin: 0;
+  padding-inline-start: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input-icon-1795800000000 > i,
+  .input-icon-1795800000000 > p > i {
+    animation: none;
+  }
+}

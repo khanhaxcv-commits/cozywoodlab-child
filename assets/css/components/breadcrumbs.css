@@ -1,0 +1,174 @@
+/* Breadcrumb thống nhất: liên kết màu thương hiệu, mục hiện tại đen và dấu /. */
+:root {
+  --cvn-breadcrumb-line-height: 24px;
+  --cvn-breadcrumb-padding: 12px;
+}
+
+/* Dải một dòng cao 48px, kể cả khi có viền trên và dưới. */
+.div-1794558165000,
+.cvn-single-breadcrumb-bar,
+.tax-product_cat .category-page-title:not(.featured-title) .page-title-inner {
+  --cvn-breadcrumb-border-size: 1px;
+}
+
+.div-1796143762738,
+.div-1794558165000,
+.cvn-single-breadcrumb-bar,
+.section-1794470000800,
+.category-page-title:not(.featured-title) .page-title-inner {
+  padding-block: calc(var(--cvn-breadcrumb-padding) - var(--cvn-breadcrumb-border-size, 0px));
+}
+
+/* Header danh mục thông thường dùng chiều cao theo nội dung breadcrumb. */
+.category-page-title:not(.featured-title) .page-title-inner {
+  min-height: 0;
+}
+
+.category-page-title:not(.featured-title) .page-title-inner > .flex-col {
+  padding-block: 0;
+}
+
+/* Header sản phẩm căn breadcrumb và nút trước/sau trong cùng dải. */
+body.single-product .product-page-title.container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: calc(var(--cvn-breadcrumb-line-height) + 2 * var(--cvn-breadcrumb-padding));
+  padding-block: 0;
+}
+
+body.single-product .product-page-title.container > div:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+body.single-product .product-page-title.container > .next-prev-thumbs {
+  margin-block: 0;
+}
+
+body.single-product .product-page-title.container::after {
+  content: none;
+}
+
+.section-1794470000800 {
+  background: #ffffff;
+}
+
+.shop-page-title .page-title-inner > .flex-col {
+  min-width: 0;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-align: left;
+  background: transparent;
+  color: #000000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: var(--cvn-breadcrumb-line-height);
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+}
+
+/* Breadcrumb nằm trong banner featured hoặc khối nội dung có nhịp dọc riêng. */
+:is(.featured-title, .product-info, .cvn-post-cat-banner-content) :is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) {
+  margin-block: 0;
+  padding-block: var(--cvn-breadcrumb-padding);
+}
+
+/* Chỉ mục cuối co lại; tên và URL đầy đủ vẫn giữ trong HTML. */
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) > :not(:last-child) {
+  flex: 0 0 auto;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) > :last-child {
+  display: block;
+  flex: 1 1 auto;
+}
+
+/* Nhãn cha rất dài vẫn để lại chỗ cho mục hiện tại. */
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) > a:last-of-type:not(:first-child) {
+  max-width: 40%;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) a {
+  color: var(--primary, #ff7a00);
+  font: inherit;
+  text-decoration: none;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) a:hover {
+  color: var(--primary-dark, #ef6400);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) a[href]:focus-visible {
+  outline-offset: -2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) span {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) :is(.last, [aria-current="page"]) {
+  color: #000000;
+}
+
+.breadcrumbs .fa-slash-forward,
+.cvn-single-breadcrumbs .fa-slash-forward {
+  display: inline-block;
+  width: auto;
+  font-family: "Font Awesome 7 Pro";
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1;
+  color: #657384;
+  vertical-align: middle;
+}
+
+.breadcrumbs .divider:has(.fa-slash-forward),
+.cvn-single-breadcrumbs .cvn-single-breadcrumbs__divider:has(.fa-slash-forward) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+:is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) .separator {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+@media (max-width: 849px) {
+  /* Giữ Trang chủ, cha gần nhất và mục hiện tại như PCN. */
+  :is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) > :nth-child(n+3):nth-last-child(n+4) {
+    display: none;
+  }
+}

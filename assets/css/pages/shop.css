@@ -1,0 +1,24 @@
+.div-1796143762738 {
+  background-color: #f5f6f8;
+}
+
+.div-1796143762739 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-block: 12px;
+}
+
+.div-1796143762740 {
+  max-width: 100%;
+  margin-inline-start: auto;
+}
+
+.div-1796143762739 .woocommerce-ordering,
+.div-1796143762739 .woocommerce-ordering select,
+.div-1796143762739 .woocommerce-result-count {
+  max-width: 100%;
+  margin: 0;
+}
