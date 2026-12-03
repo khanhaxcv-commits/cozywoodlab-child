@@ -1,4 +1,4 @@
-# Hướng dẫn dự án CopiersVN
+# Hướng dẫn dự án hiện tại
 
 Đọc và áp dụng bộ quy tắc chung tại:
 `D:/0_iShenSeo/pcnishenseo/app/public/wp-content/themes/Phongcachnhat/AGENTS.md`
