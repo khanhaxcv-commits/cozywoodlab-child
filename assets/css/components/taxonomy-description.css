@@ -10,8 +10,7 @@
 }
 
 /* Chừa chỗ cho nút Xem thêm và Rút gọn bên dưới nội dung dài. */
-.term-description[data-taxonomy-description-overflow="true"],
-.cvn-single-post .entry-content.single-page[data-taxonomy-description-overflow="true"] {
+.term-description[data-taxonomy-description-overflow="true"] {
   padding-bottom: 70px;
 }
 
@@ -53,10 +52,10 @@
   min-height: 0;
   margin: 0;
   padding: 0 20px;
-  border: 1px solid var(--primary, #ff7a00);
+  border: 1px solid var(--primary, #414141);
   border-radius: 999px;
   background: var(--white, #fff);
-  color: var(--primary, #ff7a00);
+  color: var(--primary, #414141);
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
@@ -67,12 +66,12 @@
 }
 
 .div-1794978238200 .button-1794978238200:hover {
-  background-color: var(--primary, #ff7a00);
+  background-color: var(--primary, #414141);
   color: var(--white, #fff);
 }
 
 .div-1794978238200 .button-1794978238200:focus-visible {
-  outline: 2px solid var(--primary, #ff7a00);
+  outline: 2px solid var(--primary, #414141);
   outline-offset: 3px;
 }
 

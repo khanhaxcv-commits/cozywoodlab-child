@@ -1,436 +1,470 @@
-/* left giảm giá */
-.single-product .product-gallery .badge-container .badge {
-    height: 1.8em;
+/* ========== Bố cục: ảnh 8 cột, thông tin phần còn lại ========== */
+.single-product .product-main {
+  padding: 16px 0 8px;
 }
 
-.single-product .product-gallery .badge-container .badge .onsale {
-    font-size: 18px;
+.single-product .product-info {
+  padding-top: 0;
 }
 
-
-/* price sản phẩm */
-.single-product .product-info .product-sku-after-price {
-    margin: 6px 0 14px;
-    color: var(--muted);
-    font-size: 15px;
+/* Ảnh biến thể có thể là ảnh vuông; ảnh nhỏ luôn theo khung 4:3. */
+.single-product .product-thumbnails img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
-.single-product .product-info .product-sku-after-price span {
-    color: var(--text);
-    font-weight: 700;
+/* ========== Giá: giá bán xanh, giá gốc xám gạch ngang ========== */
+.single-product .product-info > .price-wrapper .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin: 0 0 8px;
 }
 
-.single-product .product-info .price {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 0 0 4px;
+.single-product .product-info > .price-wrapper .price,
+.single-product .product-info > .price-wrapper .price ins {
+  color: var(--price-color, #258635);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
 }
 
-.single-product .product-info .price .amount {
-    color: var(--primary);
-    font-size: 2rem;
-    font-weight: 800;
+.single-product .product-info > .price-wrapper .price ins {
+  order: -1;
 }
 
-.single-product .product-info .price del,
-.single-product .product-info .price del .amount {
-    color: #8b95a7;
-    font-size: 1.5rem;
-    font-weight: 500;
+.single-product .product-info > .price-wrapper .price .amount {
+  color: inherit;
 }
 
-.single-product .product-info .idc-vat-note {
-    margin: 0 0 18px;
-    color: red;
-    font-size: 14px;
+.single-product .product-info > .price-wrapper .price del {
+  color: var(--price-old-color, #b0b0b0);
+  font-size: 26px;
+  font-weight: 400;
+  opacity: 1;
 }
 
-
-/* info sản phảm */
-.single-product .product-info .block_after_product_price {
-    padding-left: 0 !important;
-    padding-top: 0 !important;
-    padding-right: 0;
+.single-product .product-info .product-title {
+  margin: 0 0 16px;
+  color: var(--text, #212529);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
 }
 
-.single-product .product-info .block_after_product_price .product-info__page__section {
-    padding-left: 0 !important;
-    padding-top: 0 !important;
-    padding-right: 0;
+/* ========== Form: chọn size và số lượng cùng hàng, nút mua ở cuối ========== */
+.single-product .product-info form.variations_form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  margin: 0 0 16px;
 }
 
-
-.single-product .product-info .block_after_product_price .product-info__page__section .product-info__page {
-    list-style: none;
-    display: grid;
-    gap: 10px;
-    margin: 0;
+.single-product .product-info form.variations_form :is(.single_variation_wrap, .woocommerce-variation-add-to-cart) {
+  display: contents;
 }
 
-
-.single-product .product-info .block_after_product_price .product-info__page__section .product-info__page li {
-    display: flex;
-    gap: 12px;
-    color: var(--text);
-    font-size: 16px;
-    line-height: 1.45;
-    margin: 0;
+.single-product .product-info form.variations_form > .div-1796495816867 {
+  grid-area: 1 / 1;
 }
 
-.single-product .product-info .block_after_product_price .product-info__page__section .product-info__page li i {
-    font-size: 18px;
-    color: var(--primary);
+.single-product .product-info form.variations_form > table.variations {
+  grid-area: 2 / 1;
+  margin: 0;
 }
 
-/* button mua và thêm vào giỏ hàng */
-
-.single-product .product-info form.cart {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 10px;
-    max-width: 460px;
-    margin: 0 0 18px 0;
+.div-1796495816868 {
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.single-product .product-info form.cart .quantity {
-    grid-column: 1;
-    grid-row: 1;
-    margin: 0;
+.single-product .product-info form.variations_form :is(.single_variation, .div-1796495816869, .single_add_to_cart_button) {
+  grid-column: 1 / -1;
+}
+
+.div-1796495816867 {
+  color: var(--text, #212529);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.single-product .product-info table.variations :is(th, td) {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+
+/* Nhãn "Size" và nút "Clear" thay bằng nhãn "Select an Option". */
+.single-product .product-info table.variations th.label,
+.single-product .product-info table.variations .reset_variations {
+  display: none !important;
+}
+
+/* Giá biến thể đã hiển thị ở đầu cột; chỉ giữ thông báo tồn kho nếu có. */
+.single-product .product-info .single_variation .woocommerce-variation-price {
+  display: none;
+}
+
+.single-product .product-info .single_variation :is(p, .stock) {
+  margin: 0;
+}
+
+/* Nút size */
+.single-product .product-info .ux-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.single-product .product-info .ux-swatch.ux-swatch--label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 32px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  background: #ededed;
+  color: var(--primary, #414141);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.single-product .product-info .ux-swatch.ux-swatch--label:is(.selected, :hover, :focus-visible) {
+  background: var(--primary, #414141);
+  color: #ffffff;
+}
+
+/* Số lượng tối giản "- 1 +" */
+.single-product .product-info .ux-quantity {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+
+.single-product .product-info .ux-quantity :is(.minus, .plus) {
+  width: 24px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text, #212529);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.single-product .product-info .ux-quantity .qty {
+  width: 48px;
+  max-width: none;
+  height: 32px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text, #212529);
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Mục "Item Detail" (mô tả ngắn) */
+.div-1796495816869 {
+  margin-top: 16px;
+  color: var(--text, #212529);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.div-1796495816869 h3 {
+  margin: 0 0 12px;
+  color: var(--text, #212529);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.div-1796495816869 :is(p, table) {
+  margin: 0 0 12px;
+}
+
+.div-1796495816869 :is(th, td) {
+  padding: 8px 4px;
+  font-size: 13px;
 }
 
 .single-product .product-info form.cart .single_add_to_cart_button {
-    grid-column: 2;
-    grid-row: 1;
-    width: 100%;
-    min-height: 46px;
-    padding: 0 26px;
-    border-radius: 10px;
-    background: var(--primary);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 800;
-    margin: 0;
+  width: 100%;
+  min-height: 50px;
+  margin: 8px 0 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 50px;
+  background: var(--primary, #414141);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
 }
 
-.single-product .product-info form.cart .single_add_to_cart_button:hover {
-    background: var(--primary-dark);
+.single-product .product-info form.cart .single_add_to_cart_button:is(:hover, :focus-visible) {
+  background: var(--primary-dark, #2b2b2b);
 }
 
-.single-product .product-info form.cart .buy_now_button {
-    grid-column: 1 / -1;
-    width: 100%;
-    min-height: 46px;
-    padding: 0 26px;
-    border-radius: 10px;
-    border: 1px solid var(--primary);
-    background: var(--primary-soft);
-    color: var(--primary);
-    font-size: 15px;
-    font-weight: 800;
-    margin: 0;
+/* ========== Tab "Description | Reviews" căn giữa ========== */
+.single-product .woocommerce-tabs {
+  padding-top: 16px;
+  border-top: 1px solid var(--line, #e5e5e5);
 }
 
-.single-product .product-info form.cart .buy_now_button:hover {
-    border-color: var(--primary-dark);
-    background: #fff7ef;
-    color: var(--primary-dark);
-}
-
-/* -----------------description--------------- */
-
-/* ------------accordion */
-.accordion {
-    display: grid;
-    gap: 10px;
-}
-
-.accordion .accordion-item {
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 8px 24px rgba(26, 38, 56, 0.08);
-    border: 1px solid var(--primary);
-}
-
-.accordion .accordion-item .accordion-title {
-    border-top: none;
-    padding-left: 20px;
-}
-
-.accordion .accordion-item .accordion-title.active {
-    color: var(--primary-dark);
-}
-
-
-.accordion .accordion-item .accordion-title .toggle {
-    display: none;
-}
-
-.accordion .accordion-title::after {
-    content: "+";
-    position: absolute;
-    right: 24px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--text);
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1;
-}
-
-.accordion .accordion-title.active::after {
-    content: "-";
-    color: var(--primary);
-}
-
-/*----------- Tabs */
 .single-product .woocommerce-tabs .wc-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    border-bottom: 2px solid var(--primary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.single-product .woocommerce-tabs .wc-tabs::before,
+.single-product .woocommerce-tabs .wc-tabs li::before,
+.single-product .woocommerce-tabs .wc-tabs li a::before {
+  content: none;
 }
 
 .single-product .woocommerce-tabs .wc-tabs li {
-    margin: 0;
+  width: auto;
+  margin: 0;
+  border: 0;
 }
 
 .single-product .woocommerce-tabs .wc-tabs li a {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    min-height: 44px;
-    padding: 10px 18px;
-    border: 1px solid var(--line);
-    border-bottom: 0;
-    border-radius: 8px 8px 0 0;
-    background: #f7f8fa;
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.3;
-    text-transform: uppercase;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted, #8c8c8c);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
-.single-product .woocommerce-tabs .wc-tabs li a:hover {
-    border-color: var(--primary);
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-}
-
-.single-product .woocommerce-tabs .wc-tabs li.active a {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: #fff;
+.single-product .woocommerce-tabs .wc-tabs li:is(.active, :hover) a {
+  color: var(--primary, #414141);
 }
 
 .single-product .woocommerce-tabs .tab-panels {
-    border: 1px solid var(--line);
-    border-top: 0;
-    border-radius: 0 0 12px 12px;
-    background: #fff;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
-@media (max-width: 849px) {
-    .single-product .woocommerce-tabs .wc-tabs {
-        padding: 0 0 12px 0;
-    }
-
-    .single-product .woocommerce-tabs .wc-tabs li {
-        flex: 0 0 auto;
-    }
-
-    .single-product .woocommerce-tabs .wc-tabs li a {
-        min-height: 42px;
-        padding: 9px 14px;
-        white-space: nowrap;
-    }
+/* ========== Nội dung mô tả sản phẩm ========== */
+.single-product .woocommerce-Tabs-panel {
+  color: var(--text, #212529);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-/* --------------------------css mo ta san pham-------------- */
-.single-product :is(.entry-content, .accordion-inner) {
-    color: var(--text);
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.75;
+.single-product .woocommerce-Tabs-panel > :first-child {
+  margin-top: 0;
 }
 
-.single-product :is(.entry-content, .accordion-inner)> :first-child {
-    margin-top: 0;
+.single-product .woocommerce-Tabs-panel > :last-child {
+  margin-bottom: 0;
 }
 
-.single-product :is(.entry-content, .accordion-inner)> :last-child {
-    margin-bottom: 0;
+.single-product .woocommerce-Tabs-panel :is(p, ul, ol, table, blockquote) {
+  margin: 0 0 14px;
 }
 
-.single-product :is(.entry-content, .accordion-inner) :is(p, ul, ol, table, blockquote) {
-    margin: 0 0 16px;
+.single-product .woocommerce-Tabs-panel :is(h2, h3, h4) {
+  margin: 24px 0 12px;
+  color: var(--text-heading, #333333);
+  line-height: 1.3;
 }
 
-.single-product :is(.entry-content, .accordion-inner) :is(h2, h3, h4) {
-    margin: 28px 0 12px;
-    color: #121820;
-    line-height: 1.3;
+.single-product .woocommerce-Tabs-panel h2 {
+  font-size: 22px;
 }
 
-.single-product :is(.entry-content, .accordion-inner) :is(h1, h2) {
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--primary);
-    font-size: clamp(20px, 3vw, 28px) !important;
+.single-product .woocommerce-Tabs-panel h3 {
+  font-size: 18px;
 }
 
-.single-product :is(.entry-content, .accordion-inner) :is(ul, ol) {
-    padding-left: 24px;
+.single-product .woocommerce-Tabs-panel :is(ul, ol) {
+  padding-left: 24px;
 }
 
-.single-product :is(.entry-content, .accordion-inner) li {
-    margin-bottom: 7px;
+.single-product .woocommerce-Tabs-panel li {
+  margin-bottom: 6px;
 }
 
-.single-product :is(.entry-content, .accordion-inner) a {
-    color: var(--primary-dark);
-    font-weight: 600;
-    text-underline-offset: 3px;
+.single-product .woocommerce-Tabs-panel img {
+  height: auto;
+  margin: 16px auto;
 }
 
-.single-product :is(.entry-content, .accordion-inner) img {
-    height: auto;
-    margin: 24px auto;
-    border-radius: 12px;
+.single-product .woocommerce-Tabs-panel table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
 }
 
-.single-product :is(.entry-content, .accordion-inner) table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    border-collapse: collapse;
+.single-product .woocommerce-Tabs-panel :is(th, td) {
+  padding: 8px 12px;
+  border: 1px solid var(--line, #e5e5e5);
+  text-align: left;
 }
 
-.single-product :is(.entry-content, .accordion-inner) :is(th, td) {
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    text-align: left;
+/* ========== Dải cam kết dịch vụ (UX Block product-services) tràn hết chiều rộng ========== */
+.section-1796495816870 {
+  margin-top: 24px;
 }
 
-.single-product :is(.entry-content, .accordion-inner) th {
-    background: var(--primary-soft);
-    color: var(--primary-dark);
+.col-1796495816871 > .col-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-@media (max-width: 560px) {
-    .single-product :is(.entry-content, .accordion-inner) {
-        padding: 20px 18px 24px;
-        font-size: 15px;
-        line-height: 1.7;
-    }
-
-    .single-product :is(.entry-content, .accordion-inner) :is(h2, h3, h4) {
-        margin-top: 22px;
-    }
+.col-1796495816871 .img {
+  flex: 0 0 40px;
+  width: 40px !important;
+  margin: 0;
 }
 
-/* css quantity */
-.single-product .product-info form.cart .ux-quantity {
-    display: grid;
-    grid-template-columns: 38px 48px 38px;
-    height: 46px;
-    overflow: hidden;
-    border: 1px solid var(--primary);
-    border-radius: 10px;
-    background: #fff;
+.ux_text-1796495816872 :is(h3, p) {
+  margin: 0;
+  color: var(--text, #212529);
 }
 
-.single-product .product-info form.cart .ux-quantity :is(.minus, .plus, .qty) {
-    width: 100%;
-    height: 44px;
-    min-height: 44px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0 !important;
-    box-shadow: none;
-    line-height: 44px;
+.ux_text-1796495816872 h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
-.single-product .product-info form.cart .ux-quantity :is(.minus, .plus) {
-    background: var(--primary-soft);
-    color: var(--primary-dark);
-    font-size: 18px;
-    font-weight: 700;
-    text-shadow: none;
+.ux_text-1796495816872 p {
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-.single-product .product-info form.cart .ux-quantity .minus {
-    border-right: 1px solid var(--line);
+/* ========== Sản phẩm liên quan ========== */
+.single-product .related.product-section {
+  padding-top: 16px;
+  border-top: 0;
 }
 
-.single-product .product-info form.cart .ux-quantity .plus {
-    border-left: 1px solid var(--line);
+.single-product .related .product-section-title {
+  margin: 0 0 16px;
+  padding: 0;
+  color: #3a3a3a;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: none;
 }
 
-.single-product .product-info form.cart .ux-quantity :is(.minus, .plus):hover {
-    background: var(--primary);
-    color: #fff;
-}
+@media (min-width: 850px) {
+  .single-product .product-main {
+    padding: 24px 0 12px;
+  }
 
-.single-product .product-info form.cart .ux-quantity .qty {
+  .single-product .product-main .product-info {
+    flex: 1 1 0;
     max-width: none;
-    background: #fff;
-    color: var(--text);
-    font-size: 16px;
-    font-weight: 700;
-    text-align: center;
+    min-width: 0;
+  }
+
+  /* Ảnh và thông tin chia đôi tới 1199px để cột thông tin không quá hẹp. */
+  .single-product .product-main .product-gallery {
+    flex-basis: 50%;
+    max-width: 50%;
+  }
+
+  /* Cột ảnh nhỏ rộng 76px như trang gốc, ảnh chính chiếm phần còn lại. */
+  .single-product .product-gallery .vertical-thumbnails {
+    flex: 0 0 96px;
+    max-width: 96px;
+  }
+
+  .single-product .product-gallery .vertical-thumbnails + .col,
+  .single-product .product-gallery .col:has(+ .vertical-thumbnails) {
+    flex: 1 1 0;
+    max-width: none;
+  }
+
+  .single-product .product-info > .price-wrapper .price,
+  .single-product .product-info > .price-wrapper .price :is(ins, del) {
+    font-size: 32px;
+  }
+
+  .single-product .product-info .product-title {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .div-1796495816869 h3 {
+    font-size: 24px;
+  }
+
+  .single-product .woocommerce-tabs .wc-tabs {
+    gap: 8px 48px;
+    margin-bottom: 24px;
+  }
+
+  .single-product .woocommerce-tabs .wc-tabs li a {
+    font-size: 24px;
+  }
+
+  .section-1796495816870 {
+    margin-top: 48px;
+  }
+
+  .col-1796495816871 .img {
+    flex-basis: 50px;
+    width: 50px !important;
+  }
+
+  .ux_text-1796495816872 h3 {
+    font-size: 22px;
+  }
+
+  .ux_text-1796495816872 p {
+    font-size: 18px;
+  }
+
+  .single-product .related .product-section-title {
+    margin-bottom: 24px;
+    font-size: 36px;
+  }
 }
 
-@media (max-width: 560px) {
-    .single-product .product-info form.cart {
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 8px;
-        max-width: none;
-    }
-
-    .single-product .product-info form.cart .single_add_to_cart_button,
-    .single-product .product-info form.cart .buy_now_button {
-        width: 100%;
-        padding: 0 12px;
-        font-size: 14px;
-    }
-
-    .single-product .product-info .price {
-        display: grid;
-        gap: 8px;
-    }
-}
-
-/* css pre next product ---------------------------------------------*/
-.slider-nav-reveal .flickity-prev-next-button,
-.slider-nav-reveal .flickity-prev-next-button:hover {
-    background-color: transparent !important;
-    box-shadow: none !important;
-    top: 200px !important;
-}
-
-.product-section .slider-nav-reveal .flickity-prev-next-button.previous {
-    left: 12px !important;
-}
-
-.product-section .slider-nav-reveal .flickity-prev-next-button.next {
-    right: 12px !important;
-}
-
-.slider-nav-push.slider-nav-reveal .flickity-prev-next-button svg {
-    margin-top: 0 !important;
-}
-
-.related-products-wrapper .block_after_product_price {
-    display: none;
-}
-
-p.idc-vat-note {
-    color: red;
+@media (min-width: 1200px) {
+  .single-product .product-main .product-gallery {
+    flex-basis: 66.6667%;
+    max-width: 66.6667%;
+  }
 }

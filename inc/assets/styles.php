@@ -35,27 +35,44 @@ function cvn_enqueue_page_styles()
 {
     cvn_enqueue_theme_asset('cvn-header', '/assets/css/layout/header.css');
 
-    // Single post page
-    if (is_singular('post')) {
-        cvn_enqueue_theme_asset('cvn-blog', '/assets/css/pages/blog.css');
+    // Blog, danh mục bài viết và chi tiết bài dùng chung bố cục cột bài + sidebar.
+    if (is_home() || is_category() || is_singular('post')) {
+        cvn_enqueue_theme_asset('cvn-blog-layout', '/assets/css/components/blog-layout.css');
     }
 
-    // Category archive page
-    if (is_category()) {
-        cvn_enqueue_theme_asset('cvn-category', '/assets/css/pages/category.css');
+    if (is_home() || is_category()) {
+        cvn_enqueue_theme_asset('cvn-blog-archive', '/assets/css/pages/blog-archive.css');
+    }
+
+    if (is_singular('post')) {
+        cvn_enqueue_theme_asset('cvn-blog', '/assets/css/pages/blog.css');
     }
 
     // Single product page
     if (function_exists('is_product') && is_product()) {
         cvn_enqueue_theme_asset('cvn-product', '/assets/css/pages/product.css');
+        cvn_enqueue_theme_asset('cvn-product', '/assets/js/pages/product.js', 'script', array('jquery'));
     }
 
-    if (function_exists('is_shop') && is_shop()) {
+    $is_product_archive = function_exists('is_shop') && (is_shop() || is_product_category());
+    if ($is_product_archive) {
         cvn_enqueue_theme_asset('cvn-shop', '/assets/css/pages/shop.css');
     }
 
-    if (function_exists('is_product_category') && is_product_category()) {
-        cvn_enqueue_theme_asset('cvn-product-category-header', '/assets/css/components/product-category-header.css');
+    // Banner H1 + breadcrumb và phân trang dùng chung cho Shop, Blog và các danh mục.
+    if ($is_product_archive || is_home() || is_category()) {
+        cvn_enqueue_theme_asset('cvn-archive-banner', '/assets/css/components/archive-banner.css');
+        cvn_enqueue_theme_asset('cvn-pagination', '/assets/css/components/pagination.css');
+    }
+
+    // Giỏ hàng và thanh toán dùng banner chung thay dải bước của Flatsome.
+    if (function_exists('is_cart') && (is_cart() || is_checkout())) {
+        cvn_enqueue_theme_asset('cvn-archive-banner', '/assets/css/components/archive-banner.css');
+        cvn_enqueue_theme_asset('cvn-cart-checkout', '/assets/css/pages/cart-checkout.css');
+    }
+
+    if (function_exists('is_wc_endpoint_url') && is_wc_endpoint_url('order-received')) {
+        cvn_enqueue_theme_asset('cvn-checkout', '/assets/js/pages/checkout.js', 'script');
     }
 
     cvn_site_enqueue_page_layout();
@@ -95,6 +112,17 @@ function cvn_enqueue_section_heading_styles()
 }
 add_action('wp_enqueue_scripts', 'cvn_enqueue_section_heading_styles', 100);
 
+/** Thẻ sản phẩm dùng chung cho Shop, danh mục, trang chủ và sản phẩm liên quan. */
+function cvn_enqueue_product_card_styles()
+{
+    if (!class_exists('WooCommerce')) {
+        return;
+    }
+
+    cvn_enqueue_theme_asset('cvn-product-card', '/assets/css/components/product-card.css');
+}
+add_action('wp_enqueue_scripts', 'cvn_enqueue_product_card_styles', 40);
+
 /** Nạp giao diện dấu phân cách breadcrumb thống nhất giữa các loại trang. */
 function cvn_enqueue_breadcrumb_styles()
 {
@@ -102,10 +130,10 @@ function cvn_enqueue_breadcrumb_styles()
 }
 add_action('wp_enqueue_scripts', 'cvn_enqueue_breadcrumb_styles', 40);
 
-/** Giao diện nút mở/rút gọn cho mô tả danh mục và nội dung bài viết. */
+/** Giao diện nút mở/rút gọn cho mô tả danh mục. */
 function cvn_enqueue_taxonomy_description_assets()
 {
-    if (!is_tax('product_cat') && !is_category() && !is_singular('post')) {
+    if (!is_tax('product_cat') && !is_category()) {
         return;
     }
 

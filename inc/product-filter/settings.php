@@ -9,7 +9,7 @@ return array(
     |--------------------------------------------------------------------------
     |
     | query_prefix là tiền tố kỹ thuật trên URL, giữ giống PCN để các link lọc
-    | có dạng cs_tinh-trang-may=... và không phụ thuộc tên của dự án.
+    | có dạng cs_<thuoc-tinh>=... và không phụ thuộc tên của dự án.
     |
     */
     'version' => '1.7.0',
@@ -26,14 +26,8 @@ return array(
     |
     */
     'archives' => array(
-        'shop' => array(
-            'pa_tinh-trang-may',
-            'pa_toc-do-in',
-        ),
-        'product_category' => array(
-            'pa_tinh-trang-may',
-            'pa_toc-do-in',
-        ),
+        'shop' => array(),
+        'product_category' => array(),
     ),
 
     /*
@@ -45,10 +39,7 @@ return array(
     | này vẫn giữ thứ tự đã khai báo trong archives hoặc override.
     |
     */
-    'priority' => array(
-        'pa_tinh-trang-may',
-        'pa_toc-do-in',
-    ),
+    'priority' => array(),
 
     /*
     |--------------------------------------------------------------------------
@@ -60,8 +51,7 @@ return array(
     |
     */
     'labels' => array(
-        'pa_tinh-trang-may' => 'Tình trạng máy',
-        'pa_toc-do-in' => 'Tốc độ in',
+        // Ví dụ: 'pa_chat-lieu' => 'Material',
     ),
 
     /*
@@ -73,32 +63,7 @@ return array(
     | trình bày như một nhóm duy nhất và mỗi lần chỉ có một nút được active.
     |
     */
-    'buttons' => array(
-        array(
-            'label' => 'Máy mới',
-            'taxonomy' => 'pa_tinh-trang-may',
-            'term_slug' => 'may-moi',
-            'tone' => 'emerald',
-        ),
-        array(
-            'label' => 'Máy renew',
-            'taxonomy' => 'pa_tinh-trang-may',
-            'term_slug' => 'may-renew',
-            'tone' => 'blue',
-        ),
-        array(
-            'label' => 'Máy kho',
-            'taxonomy' => 'pa_tinh-trang-may',
-            'term_slug' => 'may-kho',
-            'tone' => 'amber',
-        ),
-        array(
-            'label' => 'Máy cho thuê',
-            'taxonomy' => 'pa_tinh-trang-may',
-            'term_slug' => 'may-cho-thue',
-            'tone' => 'violet',
-        ),
-    ),
+    'buttons' => array(),
 
     /*
     |--------------------------------------------------------------------------
@@ -123,9 +88,8 @@ return array(
     */
     'override' => array(
         /*
-        'may-photocopy' => array(
-            'pa_tinh-trang-may',
-            'pa_thuong-hieu',
+        'floating-layout' => array(
+            'pa_chat-lieu',
         ),
         */
     ),
@@ -139,23 +103,5 @@ return array(
     | tiếp từ WooCommerce, vì vậy term thêm về sau không cần khai báo lại ở đây.
     |
     */
-    'attribute_setup' => array(
-        array(
-            'attribute_name' => 'Tốc độ in',
-            'attribute_slug' => 'toc-do-in',
-            'taxonomy' => 'pa_toc-do-in',
-            'terms' => array(),
-        ),
-        array(
-            'attribute_name' => 'Tình trạng máy',
-            'attribute_slug' => 'tinh-trang-may',
-            'taxonomy' => 'pa_tinh-trang-may',
-            'terms' => array(
-                array('name' => 'Máy mới', 'slug' => 'may-moi'),
-                array('name' => 'Máy kho', 'slug' => 'may-kho'),
-                array('name' => 'Máy Renew', 'slug' => 'may-renew'),
-                array('name' => 'Máy cho thuê', 'slug' => 'may-cho-thue'),
-            ),
-        ),
-    ),
+    'attribute_setup' => array(),
 );

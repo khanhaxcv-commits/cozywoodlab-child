@@ -7,10 +7,8 @@
 defined('ABSPATH') || exit;
 
 $standalone_modules = array(
-    'rental-product-specs-ajax.php',
     'section-background-url.php',
     'image-url.php',
-    'office-rental-catalogue.php',
 );
 
 $site_host = wp_parse_url(home_url(), PHP_URL_HOST);

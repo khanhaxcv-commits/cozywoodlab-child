@@ -1,0 +1,150 @@
+/* ========== Bố cục Blog và bài viết: cột bài và sidebar ========== */
+.div-1796529072901 {
+  display: grid;
+  gap: 32px;
+  padding-top: 16px;
+  padding-bottom: 8px;
+}
+
+.div-1796529072901 > * {
+  min-width: 0;
+}
+
+/* ========== Sidebar ========== */
+.form-1796529072909 {
+  display: flex;
+  height: 40px;
+  margin: 0 0 30px;
+  border: 1px solid #212529;
+  background: #f9f9f9;
+}
+
+.form-1796529072909 input[type="search"] {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 14px;
+}
+
+.form-1796529072909 button {
+  flex: 0 0 40px;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #212529;
+  font-size: 16px;
+}
+
+.div-1796529072910 {
+  margin: 0 0 40px;
+  padding: 20px 24px;
+  border-radius: 3px;
+  background: #f9f9f9;
+}
+
+.h3-1796529072911 {
+  margin: 0 0 20px;
+  color: #212529;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ul-1796529072912 {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ul-1796529072912 > li {
+  margin: 0 0 20px;
+}
+
+.ul-1796529072912 > li:last-child {
+  margin-bottom: 0;
+}
+
+.ul-1796529072912 a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted, #8c8c8c);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.ul-1796529072912 a:hover {
+  color: var(--primary, #414141);
+}
+
+.a-1796529072913 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 24px;
+}
+
+.a-1796529072913 img {
+  flex: 0 0 80px;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.a-1796529072913 > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  color: var(--primary, #414141);
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.a-1796529072913:hover > span {
+  color: #0d0d0d;
+}
+
+.span-1796529072914 {
+  color: var(--muted, #8c8c8c);
+  font-size: 12px;
+}
+
+@media (min-width: 850px) {
+  .div-1796529072901 {
+    padding-top: 24px;
+    padding-bottom: 12px;
+  }
+
+  .h3-1796529072911 {
+    font-size: 24px;
+  }
+
+  .div-1796529072910 {
+    margin-bottom: 70px;
+    padding: 20px 30px;
+  }
+
+  .ul-1796529072912 > li {
+    margin-bottom: 35px;
+  }
+
+  .a-1796529072913 {
+    margin-bottom: 30px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .div-1796529072901 {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+}

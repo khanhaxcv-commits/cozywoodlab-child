@@ -1,0 +1,50 @@
+/* ========== Phân trang Shop và Blog: ô vuông bo góc, trang hiện tại nền tối ========== */
+ul.page-numbers.nav-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+ul.nav-pagination > li {
+  margin: 0;
+}
+
+ul.nav-pagination > li > .page-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #ededed;
+  color: var(--primary, #414141);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+ul.nav-pagination > li > .page-number:hover,
+ul.nav-pagination > li > .page-number.current {
+  background: #0d0d0d;
+  color: #ffffff;
+}
+
+@media (min-width: 850px) {
+  ul.page-numbers.nav-pagination {
+    gap: 38px;
+    margin-top: 32px;
+  }
+
+  ul.nav-pagination > li > .page-number {
+    min-width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    font-size: 20px;
+  }
+}

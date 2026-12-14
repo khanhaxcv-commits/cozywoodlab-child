@@ -25,6 +25,7 @@ if ($woocommerce_is_active) {
 
 // Giữ thứ tự callback trên hook wp: WooCommerce trước phần bố cục blog.
 $theme_includes[] = 'inc/blog/bootstrap.php';
+$theme_includes[] = 'inc/pages/bootstrap.php';
 
 // Nạp cuối để gỡ đúng các hook migration sau khi các nhóm đã đăng ký xong.
 $theme_includes[] = 'inc/cleanup/bootstrap.php';

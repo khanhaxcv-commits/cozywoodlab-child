@@ -7,8 +7,8 @@ defined('ABSPATH') || exit;
 /**
  * Product Category - Flatsome Block After Header
  * 
- * Cho phép chọn block để hiển thị sau header trên trang danh mục sản phẩm.
- * Nếu không chọn → hiển thị tên danh mục, mô tả Rank Math (trống thì dùng tiêu đề SEO) và form số điện thoại.
+ * Cho phép chọn block để hiển thị dưới banner trên trang danh mục sản phẩm.
+ * Không chọn thì chỉ có banner chung (H1 và breadcrumb).
  */
 
 // ===== Hooks =====
@@ -60,9 +60,9 @@ function cvn_product_cat_block_add_field()
     wp_nonce_field('cvn_save_product_cat_block', 'cvn_product_cat_block_nonce');
 ?>
     <div class="form-field term-cvn-block-wrap">
-        <label for="cvn_product_cat_block_id">Block sau header</label>
+        <label for="cvn_product_cat_block_id">Block dưới banner</label>
         <?php cvn_render_product_cat_block_select(); ?>
-        <p>Chọn Flatsome UX Block để hiển thị sau header. Không chọn = hiển thị tên danh mục, mô tả Rank Math SEO (trống thì dùng tiêu đề SEO) và form số điện thoại.</p>
+        <p>Chọn Flatsome UX Block để hiển thị dưới banner danh mục. Không chọn thì chỉ có banner.</p>
     </div>
 <?php
 }
@@ -76,10 +76,10 @@ function cvn_product_cat_block_edit_field($term)
     wp_nonce_field('cvn_save_product_cat_block', 'cvn_product_cat_block_nonce');
 ?>
     <tr class="form-field term-cvn-block-wrap">
-        <th scope="row"><label for="cvn_product_cat_block_id">Block sau header</label></th>
+        <th scope="row"><label for="cvn_product_cat_block_id">Block dưới banner</label></th>
         <td>
             <?php cvn_render_product_cat_block_select($selected_block); ?>
-            <p class="description">Chọn Flatsome UX Block để hiển thị sau header. Không chọn = hiển thị tên danh mục, mô tả Rank Math SEO (trống thì dùng tiêu đề SEO) và form số điện thoại.</p>
+            <p class="description">Chọn Flatsome UX Block để hiển thị dưới banner danh mục. Không chọn thì chỉ có banner.</p>
         </td>
     </tr>
 <?php
@@ -130,7 +130,7 @@ function cvn_get_product_cat_block_id($term_id)
 }
 
 /**
- * Hiển thị block sau header trên trang danh mục sản phẩm
+ * Hiển thị block dưới banner trên trang danh mục sản phẩm
  */
 function cvn_show_product_cat_block_after_header()
 {
@@ -148,9 +148,8 @@ function cvn_show_product_cat_block_after_header()
     // 3. Lấy block_id
     $block_id = cvn_get_product_cat_block_id((int) $term->term_id);
 
-    // 4. Hai nhánh loại trừ nhau: khối mặc định hoặc UX Block đã chọn.
+    // 4. Không chọn block thì banner chung đã đủ.
     if ($block_id === '') {
-        get_template_part('template-parts/components/product-category-intro', null, array('term' => $term));
         return;
     }
 

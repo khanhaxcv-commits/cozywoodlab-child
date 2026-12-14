@@ -1,0 +1,57 @@
+/* Trang Store Policies CozyWoodLab — nạp qua bộ giao diện "store-policies". Mobile-first, desktop từ 850px. */
+
+.ux_text-1796492647963 h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.col-1796492647964 h2 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.col-1796492647964 h3 {
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.col-1796492647964 p {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.col-1796492647964 ul {
+  margin: 0;
+}
+
+.col-1796492647964 li {
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.col-1796492647964 .is-divider {
+  margin: 20px 0;
+}
+
+@media (min-width: 850px) {
+  .ux_text-1796492647963 h1 {
+    font-size: 60px;
+  }
+
+  .col-1796492647964 h2 {
+    font-size: 24px;
+  }
+}

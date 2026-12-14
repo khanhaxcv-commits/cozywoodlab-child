@@ -21,18 +21,43 @@ function custom_flat_product_cat_url($url, $term, $taxonomy)
 
 
 /**
- * 2. Đổi link hiển thị của danh mục bài viết cấp con
+ * 2. Danh mục bài viết dùng URL phẳng /<slug>/ như web gốc, trừ danh mục mặc định
+ * (trùng slug "uncategorized" với danh mục sản phẩm).
  */
 add_filter('term_link', 'custom_flat_child_category_url', 10, 3);
 
 function custom_flat_child_category_url($url, $term, $taxonomy)
 {
-
-    if ($taxonomy === 'category' && !empty($term->parent)) {
+    if ($taxonomy === 'category' && (int) $term->term_id !== (int) get_option('default_category')) {
         return home_url('/' . $term->slug . '/');
     }
 
     return $url;
+}
+
+/** URL cũ /category/<slug>/ chuyển 301 sang URL phẳng. */
+add_action('template_redirect', 'cvn_redirect_category_base_url');
+
+function cvn_redirect_category_base_url()
+{
+    if (!is_category()) {
+        return;
+    }
+
+    $path = trim((string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    $base = trim(get_option('category_base') ?: 'category', '/');
+    if (strpos($path . '/', $base . '/') !== 0) {
+        return;
+    }
+
+    $target = get_term_link(get_queried_object());
+    if (is_wp_error($target) || strpos(trim((string) wp_parse_url($target, PHP_URL_PATH), '/'), $base . '/') === 0) {
+        return;
+    }
+
+    $paged = (int) get_query_var('paged');
+    wp_safe_redirect($paged > 1 ? trailingslashit($target) . 'page/' . $paged . '/' : $target, 301);
+    exit;
 }
 
 
@@ -71,15 +96,16 @@ function cvn_flat_category_rewrite_rules($rules)
         }
     }
 
-    // Post categories: chỉ URL phẳng cho category cấp con như code cũ.
+    // Post categories: URL phẳng cho mọi danh mục, trừ danh mục mặc định.
     $categories = get_terms(array(
         'taxonomy'   => 'category',
         'hide_empty' => false,
+        'exclude'    => array((int) get_option('default_category')),
     ));
 
     if (!is_wp_error($categories)) {
         foreach ($categories as $term) {
-            if (!$term instanceof WP_Term || empty($term->parent)) {
+            if (!$term instanceof WP_Term) {
                 continue;
             }
 

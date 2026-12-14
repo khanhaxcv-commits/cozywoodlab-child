@@ -1,214 +1,165 @@
-/* ======================Footer===================== */
-.footer__section {
-  padding: 0 !important;
-  position: relative;
-  overflow: hidden;
-  background: black;
-}
+/* Footer CozyWoodLab: UX Block "footer" + absolute footer của Flatsome. */
 
-.footer-main {
-  display: flex;
-  align-items: flex-start;
-  gap: 50px;
-  padding: 28px 0 22px;
-  border-bottom: 1px solid rgba(36, 50, 68, 0.08);
-}
-
-.footer-col {
-  flex: 1;
-  min-height: 100%;
-}
-
-.footer-col:nth-child(1) {
-  min-width: 420px;
-}
-
-.footer-col:nth-child(1) .footer-icon {
-  padding-top:6px;
-  display: flex;
-  gap: 20px;
-  align-items: center;
+#footer {
   border-top: 1px solid var(--line);
+  background: var(--white);
 }
 
-.footer-col .brand__foot {
-  margin-bottom: 8px;
+/* Cột thương hiệu */
+.ux_image-1796491468225 {
+  max-width: 176px;
+  margin-bottom: 16px;
 }
 
-.footer-col .brand-name {
-  font-size: 34px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+.ux_text-1796491468226 p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.ux_text-1796491468226 p:last-child {
+  margin-bottom: 0;
+}
+
+.ux_text-1796491468226 .p-1796491468227 {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Tiêu đề cột */
+.ux_text-1796491468228 h3 {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* Danh sách liên kết (ux_menu native) */
+.ux_menu-1796491468229 .ux-menu-link__link {
+  min-height: 0;
+  padding: 6px 0;
+  border: 0;
   color: var(--primary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
 }
 
-.footer-col .brand-name span {
-  color: var(--white);
+.ux_menu-1796491468229 .ux-menu-link__link:hover {
+  color: var(--primary-active);
 }
 
-.footer-col .brand-sub {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--white);
+.ux_menu-1796491468229 .ux-menu-link {
+  border: 0;
 }
 
-.footer-address {
+/* Form đăng ký nhận tin: ô nhập gạch chân + nút chữ */
+/* CF7 bọc các control trong <p>: dựng hàng ngang ở chính thẻ <p> đó. */
+.div-1796491468232 {
+  position: relative;
+  border-bottom: 1px solid var(--primary);
+}
+
+.div-1796491468232 > p {
   display: flex;
-  gap: 8px;
-}
-
-.footer-address i {
-  font-size: 18px;
-  color: var(--primary);
-}
-
-.footer-col h3 {
-  font-size: 17px;
-  margin-bottom: 14px;
-  color: #17263a;
-}
-
-.col-inner .footer-col ul li {
+  align-items: center;
   margin: 0;
 }
 
-.footer-col p,
-.footer-col li,
-.footer-col a {
-  color: var(--white);
+.div-1796491468232 .wpcf7-form-control-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.div-1796491468232 input[type="email"] {
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+.div-1796491468232 input[type="email"]:focus {
+  box-shadow: none;
+}
+
+.div-1796491468232 .wpcf7-submit {
+  min-height: 44px;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.div-1796491468232 .wpcf7-submit:hover {
+  color: var(--primary-active);
+}
+
+.div-1796491468232 .wpcf7-spinner {
+  position: absolute;
+  right: 0;
+  bottom: -32px;
+  margin: 0;
+}
+
+/* Bản quyền */
+#footer .absolute-footer {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--text);
   font-size: 14px;
 }
 
-.footer-col p {
-  margin-bottom: 8px;
+/* Nút liên hệ nổi (Telegram, WhatsApp) */
+.section-1796491468231 {
+  position: fixed !important;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  width: auto;
+  min-height: 0;
 }
 
-.footer-main .footer-col p.footer__section__title {
-  font-weight: 800;
-  font-size: 20px;
-  margin-bottom: 24px;
-  color: var(--primary);
+.section-1796491468231 .row,
+.section-1796491468231 .col {
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
-.footer-col ul {
-  list-style: none;
-  display: grid;
+/* Ảnh native giữ width 100% theo cột; kích thước nút đặt ở col-inner. */
+.section-1796491468231 .col-inner {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
+  width: 44px;
 }
 
-.footer-col ul li a {
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.2s ease;
+.section-1796491468231 .ux_image-1796491468230 {
+  margin: 0;
 }
 
-.footer-col ul li a:hover {
-  color: #ef6400;
-}
-
-.footer-col .footer-info {
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.footer-col .footer-info li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.footer-col .footer-info li i {
-  font-size: 18px;
-  color: var(--primary);
-}
-
-.social-list {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.social-link {
-  width: 38px;
-  height: 38px;
-  text-decoration: none;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--white);
-  box-shadow: inset 0 0 0 1px rgba(255, 122, 0, 0.08);
-}
-
-.social-link i {
-  font-size: 18px;
-  color: var(--primary);
-}
-
-.footer-contact li {
-  display: flex;
-  align-items: start;
-  gap: 8px;
-}
-
-.footer-contact span {
-  line-height: 1.5;
-  word-break: break-word;
-}
-
-.footer-contact li i {
-  font-size: 18px;
-  color: var(--primary);
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 14px;
-  padding-top: 18px;
-  color: #68778d;
-  font-size: 13px;
-}
-
-.footer-bottom p a {
-  color: #68778d;
-  text-decoration: none;
-}
-
-@media (max-width: 1024px) {
-  .footer-main {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Mobile: 2 cột link cạnh nhau, khoảng cách dọc gọn */
+@media (max-width: 849px) {
+  .row-1796491468224 > .col {
+    padding-bottom: 16px;
   }
 
-  .footer-col:nth-child(1) {
-    min-width: 300px;
-  }
-}
-
-@media (max-width: 860px) {
-  .footer-main {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .footer-main {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+  .section-1796491468231 {
+    right: 12px;
+    bottom: 12px;
   }
 
-  .footer-bottom {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .footer-col:nth-child(1) {
-    min-width: 100%;
+  .section-1796491468231 .col-inner {
+    width: 40px;
   }
 }

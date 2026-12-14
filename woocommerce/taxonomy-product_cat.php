@@ -25,7 +25,7 @@
  * inc/woocommerce/category-header.php. Phần archive còn lại dùng template part
  * custom có thể tái sử dụng tại template-parts/components/product-archive.php.
  *
- * @package CopiersVN
+ * @package Ishen_WordPress_Base
  */
 
 defined('ABSPATH') || exit;

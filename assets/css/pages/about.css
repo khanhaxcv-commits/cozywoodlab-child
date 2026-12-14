@@ -1,0 +1,147 @@
+/* Trang About CozyWoodLab — nạp qua bộ giao diện "about". Mobile-first, desktop từ 850px. */
+
+/* ========== Giới thiệu ========== */
+.ux_text-1796492647948 h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: right;
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 12px;
+}
+
+.col_inner-1796492647949 > .col-inner {
+  line-height: 2;
+}
+
+.col_inner-1796492647949 p:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== Banner có hộp chữ ========== */
+
+/* Mobile: ảnh hiển thị trọn ở trên, hộp chữ là khối riêng bên dưới. */
+.section-1796492647950,
+.section-1796492647953 {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.section-1796492647950 > .section-bg,
+.section-1796492647953 > .section-bg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.section-1796492647950 > .section-bg img.bg,
+.section-1796492647953 > .section-bg img.bg {
+  object-fit: cover;
+}
+
+.col-1796492647951 > .col-inner,
+.col-1796492647954 > .col-inner {
+  text-align: center;
+}
+
+.col-1796492647951 p,
+.col-1796492647954 p {
+  margin: 0;
+}
+
+.col-1796492647951 p {
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.col-1796492647954 p {
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+/* ========== Hộp chữ cạnh ảnh ========== */
+.col-1796492647952 > .col-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.col-1796492647952 p {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+@media (min-width: 850px) {
+  .ux_text-1796492647948 h1 {
+    font-size: 80px;
+  }
+
+  /* Desktop: ảnh nền phủ toàn Section theo tỉ lệ ảnh, hộp chữ đè lên ảnh. */
+  .section-1796492647950,
+  .section-1796492647953 {
+    flex-direction: row;
+    aspect-ratio: 4 / 3;
+  }
+
+  .section-1796492647950 {
+    align-items: flex-start;
+    overflow: visible;
+  }
+
+  .section-1796492647953 {
+    align-items: center;
+  }
+
+  .section-1796492647950 > .section-bg,
+  .section-1796492647953 > .section-bg {
+    position: absolute;
+    aspect-ratio: auto;
+  }
+
+  .col-1796492647951 p {
+    font-size: 22px;
+  }
+
+  .col-1796492647954 p {
+    font-size: 28px;
+  }
+
+  .col-1796492647952 p {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ux_text-1796492647948 h1 {
+    font-size: 104px;
+  }
+
+  /* Hộp chữ banner 1 nằm giữa mép trên của ảnh như thiết kế gốc; Section trên chừa nửa chiều cao hộp. */
+  .section-1796492647947 {
+    padding-bottom: 200px !important;
+  }
+
+  .col-1796492647951 {
+    transform: translateY(-50%);
+  }
+
+  /* Cỡ chữ banner co theo chiều rộng màn hình để hộp giữ tỉ lệ như thiết kế gốc (2560px: 32px và 54px). */
+  .col-1796492647951 p {
+    font-size: clamp(24px, 1.25vw, 32px);
+  }
+
+  .col-1796492647954 p {
+    font-size: clamp(34px, 2.1vw, 54px);
+  }
+
+  .col-1796492647952 p {
+    font-size: 24px;
+  }
+}

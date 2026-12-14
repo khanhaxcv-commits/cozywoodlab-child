@@ -1,0 +1,108 @@
+/* Trang Contact CozyWoodLab — nạp qua bộ giao diện "contact". Mobile-first, desktop từ 850px. */
+
+/* ========== Dải tiêu đề ========== */
+.ux_text-1796492647956 h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* ========== Thông tin liên hệ ========== */
+.ux_text-1796492647957 {
+  position: relative;
+  padding-left: 36px;
+}
+
+.ux_text-1796492647957 i {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 24px;
+  color: var(--text);
+  font-size: 22px;
+  text-align: center;
+}
+
+.ux_text-1796492647957 h3 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.ux_text-1796492647957 p {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+/* ========== Form liên hệ ========== */
+
+/* Form chung co theo nội dung; form liên hệ cần trải hết cột. */
+.wpcf7-form:has(> .div-1796492647958) {
+  max-width: none;
+}
+
+.div-1796492647958 .wpcf7-submit {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  border-radius: var(--radius-default);
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
+  font-size: 18px;
+  text-transform: none;
+}
+
+.div-1796492647958 .wpcf7-submit:hover,
+.div-1796492647958 .wpcf7-submit:focus-visible {
+  background: var(--button-primary-hover-bg);
+}
+
+/* ========== Cam kết dịch vụ ========== */
+.col-1796492647961 > .col-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.col-1796492647961 .img {
+  flex: 0 0 40px;
+  width: 40px !important;
+  margin: 0;
+}
+
+.col-1796492647961 .ux_text-1796492647962 p {
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (min-width: 850px) {
+  .ux_text-1796492647956 h1 {
+    font-size: 48px;
+  }
+
+  .div-1796492647958 .wpcf7-submit {
+    width: auto;
+    min-width: 253px;
+    min-height: 62px;
+    margin-left: auto;
+    font-size: 20px;
+  }
+
+  .col-1796492647961 .img {
+    flex-basis: 50px;
+    width: 50px !important;
+  }
+
+  .col-1796492647961 .ux_text-1796492647962 p {
+    font-size: 20px;
+  }
+}

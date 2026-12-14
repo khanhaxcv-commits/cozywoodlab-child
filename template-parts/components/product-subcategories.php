@@ -57,7 +57,7 @@ $taxonomy = $args['taxonomy'];
 
                 <span class="ishen-dmsp-con-count">
                     <span class="ishen-dmsp-con-count-number"><?php echo esc_html(number_format_i18n(absint($term->count))); ?></span>
-                    <span><?php echo esc_html__('sản phẩm', 'copiersvn'); ?></span>
+                    <span><?php echo esc_html__('products', 'woocommerce'); ?></span>
                 </span>
 
             </a>

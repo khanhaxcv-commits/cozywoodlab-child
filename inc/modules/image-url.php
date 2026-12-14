@@ -51,6 +51,40 @@ function cvn_ux_image_url_value($atts, $key)
         ? esc_url_raw($url, array('http', 'https')) : '';
 }
 
+/**
+ * Ảnh dùng link trực tiếp bị Flatsome bỏ qua Chiều cao (image_height); dựng lại
+ * khung image-cover như ảnh Media: padding-top theo PC, tablet (<850px) và mobile (<550px).
+ */
+function cvn_ux_image_url_apply_height($output, $atts)
+{
+    $heights = array();
+    foreach (array('image_height' => '', 'image_height__md' => '(max-width: 849px)', 'image_height__sm' => '(max-width: 549px)') as $key => $media) {
+        $value = isset($atts[$key]) && is_string($atts[$key]) ? trim($atts[$key]) : '';
+        if (preg_match('~^\d+(?:\.\d+)?(?:%|px|vh)$~', $value)) {
+            $heights[$media] = $value;
+        }
+    }
+    if (!$heights || stripos($output, 'image-cover') !== false
+        || !preg_match('~\bid="(image_\d+)"~', $output, $id_match)) {
+        return $output;
+    }
+
+    $html = new WP_HTML_Tag_Processor($output);
+    if (!$html->next_tag(array('tag_name' => 'DIV', 'class_name' => 'img-inner'))) {
+        return $output;
+    }
+    $html->add_class('image-cover');
+    $output = $html->get_updated_html();
+
+    $css = '';
+    foreach ($heights as $media => $value) {
+        $rule = '#' . $id_match[1] . ' .img-inner{padding-top:' . $value . ';}';
+        $css .= $media === '' ? $rule : '@media ' . $media . '{' . $rule . '}';
+    }
+
+    return $output . '<style>' . $css . '</style>';
+}
+
 function cvn_ux_image_url_render($output, $tag, $atts)
 {
     if ($tag !== 'ux_image' || !is_array($atts)) {
@@ -77,6 +111,7 @@ function cvn_ux_image_url_render($output, $tag, $atts)
             $render_atts['caption'] = '';
         }
         $output = ux_image($render_atts);
+        $output = cvn_ux_image_url_apply_height($output, $atts);
     }
 
     $output = preg_replace_callback(

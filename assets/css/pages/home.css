@@ -1,0 +1,198 @@
+/* Trang chủ CozyWoodLab — nạp qua bộ giao diện "home". Mobile-first, desktop từ 850px. */
+
+/* ========== Hero slider ========== */
+
+/* Mobile: ảnh và hộp chữ là hai khối riêng — ảnh hiển thị trọn, chữ nằm dưới. */
+.section-1796491468211 {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.section-1796491468211 > .section-bg {
+  position: relative;
+  aspect-ratio: 1596 / 868;
+}
+
+.section-1796491468211 > .section-bg img.bg {
+  object-fit: cover;
+}
+
+.section-1796491468211 .row-1796491468212 > .col {
+  padding-bottom: 0;
+}
+
+/* Chừa chỗ cho chấm điều hướng của slider dưới hộp chữ trên mobile. */
+.section-1796491468211 > .section-content {
+  padding-bottom: 40px;
+}
+
+.col-1796491468213 > .col-inner {
+  border-radius: var(--radius-xl);
+}
+
+.ux_text-1796491468214 > :last-child {
+  margin-bottom: 0;
+}
+
+.ux_text-1796491468214 .p-1796491468215 {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 3px;
+}
+
+.ux_text-1796491468214 .heading-1796491468216 {
+  margin: 0;
+  color: #3a3a3a;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+}
+
+.ux_text-1796491468214 .p-1796491468217 {
+  margin: 12px 0 0;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.button-1796491468218 {
+  margin: 16px 0 0;
+  text-transform: none;
+}
+
+@media (min-width: 850px) {
+  /* Desktop: ảnh nền phủ toàn slide, hộp chữ nổi bên phải. */
+  .section-1796491468211 {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .section-1796491468211 > .section-bg {
+    position: absolute;
+    aspect-ratio: auto;
+  }
+
+  .section-1796491468211 > .section-content {
+    padding-bottom: 0;
+  }
+
+  .ux_text-1796491468214 .p-1796491468215 {
+    font-size: 16px;
+  }
+
+  .ux_text-1796491468214 .heading-1796491468216 {
+    font-size: 36px;
+    line-height: 46px;
+  }
+
+  .ux_text-1796491468214 .p-1796491468217 {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+
+  .button-1796491468218 {
+    margin-top: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ux_text-1796491468214 .heading-1796491468216 {
+    font-size: 48px;
+    line-height: 60px;
+  }
+}
+
+/* ========== Tiêu đề section ========== */
+.ux_text-1796491468219,
+.ux_text-1796491468223 {
+  margin-bottom: 8px;
+}
+
+.ux_text-1796491468219 h2,
+.ux_text-1796491468223 h2 {
+  margin: 0;
+  color: var(--text-heading);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.ux_text-1796491468219 p {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.ux_text-1796491468223 p {
+  margin: 0 0 4px;
+  color: #616161;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+@media (min-width: 850px) {
+  .ux_text-1796491468219 h2 {
+    font-size: 32px;
+    line-height: 48px;
+  }
+
+  .ux_text-1796491468219 p {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .ux_text-1796491468223 h2 {
+    font-size: 36px;
+    line-height: 48px;
+  }
+
+  .ux_text-1796491468223 p {
+    font-size: 18px;
+  }
+}
+
+/* ========== Danh mục (Nature's Artistry) ========== */
+.ux_text-1796491468220 {
+  margin-top: 12px;
+}
+
+.ux_text-1796491468220 h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.ux_text-1796491468220 h3 a {
+  color: var(--text-heading);
+}
+
+.ux_text-1796491468220 h3 a:hover {
+  color: var(--primary-active);
+}
+
+@media (min-width: 850px) {
+  .ux_text-1796491468220 {
+    margin-top: 16px;
+  }
+
+  .ux_text-1796491468220 h3 {
+    font-size: 22px;
+    line-height: 32px;
+  }
+}
+
+/* ========== Sản phẩm bán chạy ========== */
+.button-1796491468222 {
+  margin: 0;
+  padding: 0 48px;
+  border-width: 1px;
+  border-radius: var(--radius-default);
+  text-transform: none;
+}

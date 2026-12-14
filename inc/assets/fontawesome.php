@@ -34,38 +34,3 @@ function cvn_enqueue_fontawesome_pro()
 }
 add_action('wp_enqueue_scripts', 'cvn_enqueue_fontawesome_pro', 39);
 
-/**
- * Đổi icon trong HTML shortcode ở đầu bài, giữ nguyên liên kết và hành vi form.
- * Logo mạng xã hội dùng Font Awesome Brands đang được website nạp sẵn.
- */
-function cvn_single_post_fontawesome_icons($html)
-{
-    $icons = array(
-        'icon-whatsapp' => array('fa-brands', 'fa-whatsapp'),
-        'icon-facebook' => array('fa-brands', 'fa-facebook-f'),
-        'icon-twitter' => array('fa-brands', 'fa-twitter'),
-        'icon-pinterest' => array('fa-brands', 'fa-pinterest-p'),
-        'icon-linkedin' => array('fa-brands', 'fa-linkedin-in'),
-        'icon-envelop' => array('fa-classic', 'fa-light', 'fa-envelope'),
-        'ri-phone-line' => array('fa-classic', 'fa-light', 'fa-phone'),
-        'ri-git-repository-private-fill' => array('fa-classic', 'fa-light', 'fa-lock-keyhole'),
-    );
-    $processor = new WP_HTML_Tag_Processor($html);
-
-    while ($processor->next_tag('I')) {
-        foreach ($icons as $original => $replacement) {
-            if (!$processor->has_class($original)) {
-                continue;
-            }
-
-            $processor->remove_class($original);
-            foreach ($replacement as $class_name) {
-                $processor->add_class($class_name);
-            }
-            break;
-        }
-    }
-
-    return $processor->get_updated_html();
-}
-

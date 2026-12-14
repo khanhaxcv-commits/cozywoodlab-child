@@ -11,8 +11,6 @@ $theme_asset_modules = array(
     'page-layouts.php',
     'styles.php',
     'scripts.php',
-    'admin.php',
-    'quick-buy.php',
     'version-urls.php',
 );
 

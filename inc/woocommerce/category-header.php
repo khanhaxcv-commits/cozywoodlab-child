@@ -5,59 +5,37 @@ defined('ABSPATH') || exit;
 add_action('wp', 'cvn_register_product_category_header_hooks', 30);
 
 /**
- * Thay header mặc định để kiểm soát thứ tự nội dung trên danh mục sản phẩm.
+ * Shop và danh mục sản phẩm dùng chung banner có H1 và breadcrumb, không có
+ * ô sắp xếp hay số kết quả như trang gốc.
  */
 function cvn_register_product_category_header_hooks()
 {
-    if (is_shop()) {
-        remove_action('flatsome_after_header', 'flatsome_category_header', 10);
-        remove_action('flatsome_category_title', 'flatsome_shop_loop_tools_breadcrumbs', 10);
-        add_action('flatsome_after_header', 'cvn_render_shop_header', 10);
-        return;
-    }
-
-    if (!is_product_category()) {
+    if (!is_shop() && !is_product_category()) {
         return;
     }
 
     remove_action('flatsome_after_header', 'flatsome_category_header', 10);
-    remove_action('flatsome_after_header', 'cvn_show_product_cat_block_after_header', 5);
-    // H1 thuộc UX Block hoặc khối mặc định, không lặp lại cạnh breadcrumb.
-    remove_action('flatsome_category_title', 'flatsome_category_title', 1);
-    remove_action('flatsome_category_title_alt', 'flatsome_woocommerce_catalog_ordering', 30);
-    // Bộ lọc riêng đã có ô sắp xếp trong thanh lọc khi được bật.
-    if (!function_exists('product_filter_is_archive') || !product_filter_is_archive()) {
-        add_action('woocommerce_before_shop_loop', 'cvn_render_product_category_ordering', 30);
+    remove_action('woocommerce_before_shop_loop', 'woocommerce_result_count', 20);
+    remove_action('woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 30);
+    add_action('flatsome_after_header', 'cvn_render_product_archive_banner', 4);
+
+    if (is_product_category()) {
+        add_action('flatsome_after_header', 'cvn_render_product_category_header', 10);
     }
-    add_action('flatsome_after_header', 'cvn_render_product_category_header', 10);
 }
 
-function cvn_render_shop_header()
+function cvn_render_product_archive_banner()
 {
-    $custom_header = get_theme_mod('html_shop_page');
-    if ($custom_header && !is_search() && !is_paged()) {
-        echo do_shortcode('<div class="custom-page-title">' . $custom_header . '</div>');
-    }
-
-    get_template_part('template-parts/components/shop-header');
-}
-
-/**
- * Sắp xếp ngay trên product loop.
- */
-function cvn_render_product_category_ordering()
-{
-    if (!get_theme_mod('category_show_catalog_ordering', 1)) {
-        return;
-    }
-
-    ob_start();
-    woocommerce_catalog_ordering();
-    $ordering_html = trim(ob_get_clean());
-
-    if ($ordering_html !== '') {
-        echo '<div class="div-1794548673000">' . $ordering_html . '</div>';
-    }
+    $is_category = is_product_category();
+    get_template_part('template-parts/components/archive-banner', null, array(
+        'title' => $is_category ? single_term_title('', false) : woocommerce_page_title(false),
+        'breadcrumb' => function_exists('ishen_shared_get_breadcrumb_html')
+            ? ishen_shared_get_breadcrumb_html(array(
+                'context' => $is_category ? 'product_category' : 'shop',
+                'home_label' => 'Home',
+            ))
+            : '',
+    ));
 }
 
 /**
@@ -82,23 +60,11 @@ function cvn_remove_product_subcategory_shortcode($content)
 }
 
 /**
- * Render breadcrumb, nội dung đầu danh mục và danh mục con trực tiếp.
+ * Sau banner: nội dung đầu danh mục (cat_header của Flatsome) và danh mục con trực tiếp.
+ * UX Block chọn riêng cho danh mục do category-block.php hiển thị.
  */
 function cvn_render_product_category_header()
 {
-    $category_header_style = get_theme_mod('category_title_style');
-
-    if (get_theme_mod('category_header_transparent', 0) && !$category_header_style) {
-        $category_header_style = 'featured';
-    }
-
-    // Breadcrumb luôn đứng đầu header danh mục.
-    wc_get_template_part('layouts/headers/category-title', $category_header_style);
-
-    if (function_exists('cvn_show_product_cat_block_after_header')) {
-        cvn_show_product_cat_block_after_header();
-    }
-
     $current_category = get_queried_object();
 
     if (!$current_category instanceof WP_Term) {
@@ -111,14 +77,7 @@ function cvn_render_product_category_header()
         : '';
 
     if ($header_content !== '') {
-        $header_content = cvn_remove_product_subcategory_shortcode($header_content);
-        $rendered_header = do_shortcode($header_content);
-
-        if ($category_header_style) {
-            echo '<div class="custom-category-header">' . $rendered_header . '</div>';
-        } else {
-            echo $rendered_header;
-        }
+        echo do_shortcode(cvn_remove_product_subcategory_shortcode($header_content));
     }
 
     // Shortcode tự lấy các term có parent là danh mục hiện tại.

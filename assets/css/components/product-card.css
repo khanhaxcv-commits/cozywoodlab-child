@@ -1,0 +1,165 @@
+/* ========== Thẻ sản phẩm dùng chung: Shop, danh mục, trang chủ, sản phẩm liên quan ========== */
+.product-small.col > .col-inner {
+  height: 100%;
+}
+
+.product-small.box {
+  height: 100%;
+  background: var(--bg, #f4f5f7);
+}
+
+/* Ảnh 4:3 lấy phần trên như trang gốc; khung image-cover của Builder giữ nguyên. */
+.product-small .box-image .image-none img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.product-small .box-image .image-cover img {
+  object-position: center top;
+}
+
+/* Nút "Add to cart" nằm trên ảnh. */
+.product-small .div-1796495816866 {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.a-1796495816865 {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #ffffff;
+  color: var(--price-color, #258635);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.a-1796495816865:hover,
+.a-1796495816865:focus-visible {
+  color: var(--price-color, #258635);
+  text-decoration: underline;
+}
+
+/* Woo gắn "View cart" sau nút khi thêm qua AJAX; thẻ không cần liên kết này. */
+.product-small .div-1796495816866 .added_to_cart {
+  display: none;
+}
+
+.product-small .box-text {
+  padding: 10px;
+}
+
+.product-small .title-wrapper .product-title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.product-small .title-wrapper .product-title a {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #3a3a3a;
+  font-weight: 600;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.product-small .price-wrapper .price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  margin-top: 8px;
+}
+
+.product-small .price-wrapper .price,
+.product-small .price-wrapper .price ins {
+  color: var(--price-color, #258635);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 30px;
+  text-decoration: none;
+}
+
+.product-small .price-wrapper .price ins {
+  order: -1;
+}
+
+.product-small .price-wrapper .price .amount {
+  color: inherit;
+}
+
+.product-small .price-wrapper .price del {
+  color: var(--price-old-color, #b0b0b0);
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 1;
+}
+
+@media (min-width: 550px) {
+  .product-small .box-text {
+    padding: 12px;
+  }
+
+  .product-small .title-wrapper .product-title {
+    font-size: 24px;
+    line-height: 28.8px;
+  }
+
+  .product-small .price-wrapper .price,
+  .product-small .price-wrapper .price ins {
+    font-size: 20px;
+  }
+
+  .product-small .price-wrapper .price del {
+    font-size: 16px;
+  }
+}
+
+/* Desktop: nền tối và nút giữa ảnh chỉ hiện khi hover thẻ. */
+@media (min-width: 850px) {
+  .product-small .box-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transition: opacity 0.5s 0.2s;
+    pointer-events: none;
+  }
+
+  .a-1796495816865 {
+    right: auto;
+    bottom: 50%;
+    left: 50%;
+    width: 76%;
+    padding: 10px;
+    border-radius: 0;
+    font-size: 16px;
+    line-height: 24px;
+    opacity: 0;
+    transform: translate(-50%, 50%);
+    transition: opacity 0.6s 0.3s;
+  }
+
+  .a-1796495816865:hover,
+  .a-1796495816865:focus-visible {
+    text-decoration: none;
+  }
+
+  .product-small.box:hover .box-image::after,
+  .product-small.box:hover .a-1796495816865,
+  .a-1796495816865:focus-visible {
+    opacity: 1;
+  }
+}

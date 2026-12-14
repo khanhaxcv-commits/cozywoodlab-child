@@ -6,7 +6,6 @@ defined('ABSPATH') || exit;
 
 $cleanup_modules = array(
     'default-hooks.php',
-    'catalog-migration.php',
 );
 
 foreach ($cleanup_modules as $cleanup_module) {

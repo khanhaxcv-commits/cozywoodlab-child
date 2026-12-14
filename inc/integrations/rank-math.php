@@ -20,7 +20,7 @@ function cvn_author_breadcrumb_items($items)
     foreach ($items as &$item) {
         // Mục tác giả của Rank Math thiếu URL; mục phân trang được ẩn khỏi schema.
         if (empty($item[1]) && empty($item['hide_in_schema'])) {
-            $item[0] = 'Tác giả: ' . $author->display_name;
+            $item[0] = 'Author: ' . $author->display_name;
             $item[1] = get_author_posts_url($author->ID);
             break;
         }

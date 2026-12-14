@@ -5,11 +5,9 @@
 defined('ABSPATH') || exit;
 
 $blog_modules = array(
-    'related-posts.php',
-    'category-banner.php',
+    'blog-archive.php',
     'single-post-header.php',
     'author-breadcrumb.php',
-    'post-thumbnail.php',
 );
 
 foreach ($blog_modules as $blog_module) {

@@ -1,0 +1,115 @@
+/* ========== Bài viết trong danh sách ========== */
+.article-1796529072902 {
+  margin: 0 0 40px;
+}
+
+.a-1796529072903 {
+  display: block;
+  overflow: hidden;
+}
+
+.a-1796529072903 img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.a-1796529072903:hover img {
+  transform: scale(1.03);
+}
+
+.ul-1796529072904 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 15px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted, #8c8c8c);
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.ul-1796529072904 > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.ul-1796529072904 a {
+  color: inherit;
+}
+
+.ul-1796529072904 a:hover {
+  color: var(--primary, #414141);
+}
+
+.h2-1796529072905 {
+  margin: 12px 0 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.h2-1796529072905 a {
+  color: var(--primary, #414141);
+}
+
+.h2-1796529072905 a:hover {
+  color: #0d0d0d;
+}
+
+.p-1796529072906 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 10px 0 0;
+  color: var(--muted, #8c8c8c);
+  font-size: 15px;
+  line-height: 23px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.a-1796529072907 {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--primary, #414141);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.a-1796529072907:hover {
+  color: #0d0d0d;
+}
+
+/* Mô tả danh mục ở cuối trang đầu. */
+.div-1796529072901 .term-description {
+  margin-top: 40px;
+}
+
+@media (min-width: 850px) {
+  .article-1796529072902 {
+    margin-bottom: 60px;
+  }
+
+  .ul-1796529072904 {
+    gap: 4px 30px;
+    font-size: 16px;
+  }
+
+  .h2-1796529072905 {
+    margin-top: 15px;
+    font-size: 30px;
+    line-height: 45px;
+  }
+
+  .a-1796529072907 {
+    margin-top: 20px;
+  }
+}

@@ -5,15 +5,12 @@
 }
 
 /* Dải một dòng cao 48px, kể cả khi có viền trên và dưới. */
-.div-1794558165000,
-.cvn-single-breadcrumb-bar,
+.div-1796492647946,
 .tax-product_cat .category-page-title:not(.featured-title) .page-title-inner {
   --cvn-breadcrumb-border-size: 1px;
 }
 
-.div-1796143762738,
-.div-1794558165000,
-.cvn-single-breadcrumb-bar,
+.div-1796492647946,
 .section-1794470000800,
 .category-page-title:not(.featured-title) .page-title-inner {
   padding-block: calc(var(--cvn-breadcrumb-padding) - var(--cvn-breadcrumb-border-size, 0px));
@@ -55,6 +52,14 @@ body.single-product .product-page-title.container::after {
   background: #ffffff;
 }
 
+/* Dải breadcrumb trang tĩnh và sản phẩm: cùng kiểu với dải của bài viết và danh mục. */
+.div-1796492647946,
+.div-1795795650828 {
+  border-top: 1px solid var(--line, #e5e5e5);
+  border-bottom: 1px solid var(--line, #e5e5e5);
+  background: #ffffff;
+}
+
 .shop-page-title .page-title-inner > .flex-col {
   min-width: 0;
 }
@@ -81,7 +86,7 @@ body.single-product .product-page-title.container::after {
 }
 
 /* Breadcrumb nằm trong banner featured hoặc khối nội dung có nhịp dọc riêng. */
-:is(.featured-title, .product-info, .cvn-post-cat-banner-content) :is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) {
+:is(.featured-title, .product-info) :is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) {
   margin-block: 0;
   padding-block: var(--cvn-breadcrumb-padding);
 }
@@ -109,13 +114,13 @@ body.single-product .product-page-title.container::after {
 }
 
 :is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) a {
-  color: var(--primary, #ff7a00);
+  color: var(--primary, #414141);
   font: inherit;
   text-decoration: none;
 }
 
 :is(nav.breadcrumbs, nav.cvn-single-breadcrumbs, nav.category-breadcrumb, nav.rank-math-breadcrumb) a:hover {
-  color: var(--primary-dark, #ef6400);
+  color: var(--primary-dark, #2b2b2b);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

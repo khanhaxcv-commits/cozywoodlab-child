@@ -1,0 +1,40 @@
+/* ========== Banner Shop, Blog và các danh mục: H1 và breadcrumb giữa ảnh nền ========== */
+.div-1796495816862 {
+  display: flex;
+  align-items: center;
+  min-height: 200px;
+  padding-block: 24px;
+  background: #ededed url("../../images/placeholders/shop/banner.png") center top / cover no-repeat;
+  text-align: center;
+}
+
+.div-1796495816862 > .container {
+  width: 100%;
+}
+
+.h1-1796495816863 {
+  margin: 0 0 4px;
+  color: var(--text, #212529);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Breadcrumb dùng chung cấu hình site, chỉ căn giữa trong banner. */
+.div-1796495816862 nav.breadcrumbs {
+  justify-content: center;
+}
+
+.div-1796495816862 nav.breadcrumbs > :last-child {
+  flex: 0 1 auto;
+}
+
+@media (min-width: 850px) {
+  .div-1796495816862 {
+    min-height: 316px;
+  }
+
+  .h1-1796495816863 {
+    font-size: 48px;
+  }
+}

@@ -1,0 +1,42 @@
+/* Trang 404: khối chữ căn giữa theo nhịp section mặc định. */
+.section-1796496000000 {
+  padding: 64px 0 48px;
+}
+
+.section-1796496000000 .ux_text-1796496000001 {
+  margin: 0;
+  color: var(--line, #e5e5e5);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.section-1796496000000 h1 {
+  margin: 8px 0 12px;
+  color: var(--text-heading, #333333);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.section-1796496000000 p {
+  color: var(--text-sub, #666666);
+}
+
+.section-1796496000000 .button {
+  margin: 8px 6px 0;
+  text-transform: none;
+}
+
+@media (max-width: 849px) {
+  .section-1796496000000 {
+    padding: 40px 0 24px;
+  }
+
+  .section-1796496000000 .ux_text-1796496000001 {
+    font-size: 72px;
+  }
+
+  .section-1796496000000 h1 {
+    font-size: 26px;
+  }
+}

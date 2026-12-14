@@ -1,8 +1,6 @@
 # Thư viện WordPress dùng chung
 
-Phiên bản thư viện: **2.0.0**.
-
-Nguồn chuẩn: `inc/shared/` trong child theme PCN (`Phongcachnhat`). CopiersVN và các website khác nhận bản sao từ PCN; mỗi website nạp bản local của mình, không require chéo đường dẫn sang website khác. Thư viện ban đầu được tách từ CopiersVN ở dòng phiên bản 1.x.
+Phiên bản đi kèm CozyWoodLab là **2.0.0**. Nguồn chuẩn của thư viện là thư mục `inc/shared/` trong child theme PCN (`Phongcachnhat`). Mỗi website nạp bản thư viện nằm trong child theme của mình.
 
 ## Module và API
 
@@ -43,12 +41,20 @@ if ($breadcrumb_html !== '') {
 - Dùng `items` hoặc cấu hình khi cần biến thể; không sao chép phần dựng HTML thành hàm mang thương hiệu khác.
 - Thư viện không tự nạp CSS, đăng ký hook hiển thị hoặc tạo schema; adapter của website quyết định vị trí và giữ schema/hook của plugin SEO, WooCommerce và theme.
 
-## Adapter và giao diện hiện hữu
+## Tích hợp trong CozyWoodLab
 
-- Class breadcrumb cũ như `cvn-single-breadcrumbs`, `cvn-single-breadcrumbs__divider`, `cvn-post-cat-breadcrumbs` giữ nguyên để tương thích CSS. Đổi prefix PHP không đổi class HTML.
-- PCN dùng bộ xử lý chung tại `inc/blog/single-post-header.php`, truyền dấu `›` để giữ giao diện bài viết hiện tại; hai khai báo breadcrumb cũ tại file này đã được loại bỏ.
-- CopiersVN dùng wrapper bài viết/danh mục, adapter tác giả và `woocommerce/global/breadcrumb.php`. Adapter WooCommerce giữ dữ liệu `$breadcrumb`, hook `flatsome_before_breadcrumb`/`flatsome_after_breadcrumb`, mục hiện tại và fallback về parent khi thiếu thư viện.
-- CSS, màu sắc và kiểu chữ vẫn do mỗi dự án quản lý. Không copy CSS hoặc adapter của một dự án sang dự án khác theo mặc định.
+`functions.php` nạp `inc/shared/bootstrap.php` trước các nhóm blog và WooCommerce.
+
+| Vị trí hiển thị | File tích hợp |
+| --- | --- |
+| Đầu bài viết | `inc/blog/single-post-header.php` |
+| Danh mục bài viết | `inc/blog/category-banner.php` |
+| Trang tác giả | `inc/blog/author-breadcrumb.php` |
+| Breadcrumb WooCommerce | `woocommerce/global/breadcrumb.php` |
+
+Adapter WooCommerce dùng dữ liệu `$breadcrumb` có sẵn, hiển thị mục hiện tại và gọi hai hook `flatsome_before_breadcrumb`, `flatsome_after_breadcrumb`. Khi thiếu thư viện, adapter dùng template breadcrumb của theme cha nếu có.
+
+Các class `cvn-single-breadcrumbs`, `cvn-single-breadcrumbs__divider` và `cvn-post-cat-breadcrumbs` thuộc đầu ra của bản 2.0.0 và phục vụ tương thích với CSS hiện có. Mỗi website quản lý CSS, màu sắc và kiểu chữ trong child theme của mình.
 
 ## Tích hợp và nâng cấp
 
@@ -58,22 +64,6 @@ if ($breadcrumb_html !== '') {
 4. Khi nâng từ 1.x, thay tiền tố của bảy hàm breadcrumb `cvn_` bằng `ishen_shared_`, cập nhật mọi nơi gọi và xóa khai báo cũ đã được thay thế. Không tạo alias. Giữ nguyên kiểu trả về/`echo` và class HTML. Việc nâng cấp này là thay đổi API có chủ đích ở phiên bản lớn 2.0.0.
 5. Đọc quy tắc thư viện theo bảng chỉ dẫn trong `AGENTS.md` gốc PCN. `AGENTS.md` dự án đích chỉ tham chiếu bộ quy tắc PCN và ghi bổ sung/ngoại lệ riêng; không sao chép lại bộ quy tắc chung.
 6. PHP lint các module, loader và nơi gọi; kiểm tra đầu ra Rank Math/fallback, WooCommerce nếu có tích hợp và tình huống thiếu module. Đối chiếu breadcrumb trước/sau trên các trang thực tế.
-
-## Trạng thái tích hợp
-
-| Dự án | Mã thư viện | Phạm vi | Kiểm tra |
-| --- | --- | --- | --- |
-| PCN | 2.0.0, nguồn chuẩn | Bootstrap và breadcrumb header bài viết | Xem kết quả kiểm tra bên dưới |
-| CopiersVN | 2.0.0, bản sao PCN | Bài viết, danh mục, tác giả và adapter WooCommerce | Xem kết quả kiểm tra bên dưới |
-
-Copy source không tự đồng bộ các dự án và không thay thế kiểm tra runtime.
-
-## Kiểm tra bản 2.0.0
-
-- PHP 8.2.29: lint các module, loader và nơi gọi liên quan đều đạt.
-- Bộ đối chiếu tạm trước/sau: 131 kiểm tra đạt qua bốn chế độ native, Rank Math, WooCommerce và thiếu module. Bao gồm ngữ cảnh tự nhận diện, cấu hình tùy chọn, wrapper và việc giữ nguyên đầu ra header PCN. Các fixture cũ chỉ phục vụ đối chiếu và được dọn sau khi kiểm tra.
-- CopiersVN Local: bài viết, danh mục bài viết, tác giả và Shop đều trả HTTP 200; HTML breadcrumb khớp bản trước di chuyển ở cả bốn trang.
-- PCN Local: sau khi người dùng bật site, trang chủ và bài viết trả HTTP 200; bài viết có đúng một breadcrumb, giữ dấu `›` và tiêu đề H1. Site chưa chạy ở thời điểm lấy baseline, nên đối chiếu trước/sau header PCN dựa trên bộ kiểm tra PHP; kiểm tra HTTP xác nhận tích hợp WordPress thực tế sau thay đổi.
 
 ## Cập nhật thư viện
 
@@ -87,3 +77,9 @@ Copy source không tự đồng bộ các dự án và không thay thế kiểm 
 - **1.1.4**: Bổ sung ngữ cảnh tác giả, ưu tiên Rank Math và fallback bằng tên tác giả; không tự tạo schema thứ hai.
 - **1.1.0–1.1.3**: Thêm bộ xử lý nhiều ngữ cảnh, adapter WooCommerce, dấu phân cách chung và tách CSS riêng dự án.
 - **1.0.0–1.0.1**: Tách module breadcrumb bài viết tại CopiersVN, bổ sung bootstrap và tài liệu tích hợp.
+
+### Kiểm tra khi phát hành 2.0.0
+
+- PHP 8.2.29 lint đạt cho các module, loader và nơi gọi liên quan. Bộ đối chiếu trước/sau đạt 131 kiểm tra với WordPress native, Rank Math, WooCommerce và trường hợp thiếu module.
+- Trên CopiersVN Local, bài viết, danh mục bài viết, trang tác giả và Shop đều trả HTTP 200. HTML breadcrumb khớp bản trước khi di chuyển thư viện.
+- Trên PCN Local, trang chủ và bài viết trả HTTP 200. Bài viết hiển thị một breadcrumb với dấu `›` và có tiêu đề H1. Phép đối chiếu trước/sau cho header PCN dựa trên bộ kiểm tra PHP.

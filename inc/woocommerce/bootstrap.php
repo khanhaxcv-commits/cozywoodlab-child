@@ -9,15 +9,13 @@ $woocommerce_modules = array(
     'archive-description.php',
     'primary-category.php',
     'single-product.php',
-    'quick-buy.php',
-    'checkout-fields.php',
     'price.php',
-    'ratings.php',
-    'product-tabs.php',
-    'footer-blocks.php',
+    'product-card.php',
     'catalog-ordering.php',
     'category-block.php',
     'category-header.php',
+    'cart-checkout.php',
+    'payment-gateways.php',
 );
 
 foreach ($woocommerce_modules as $woocommerce_module) {

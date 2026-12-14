@@ -34,78 +34,17 @@ function cvn_site_get_page_layouts()
             'label' => 'Trang chủ',
             'styles' => array('cvn-home' => '/assets/css/pages/home.css'),
         ),
-        'copier-rental' => array(
-            'label' => 'Cho thuê máy photocopy',
-            'styles' => array('cvn-rental' => '/assets/css/pages/rental.css'),
-        ),
-        'printer-rental' => array(
-            'label' => 'Cho thuê máy in',
-            'styles' => array('cvn-cho-thue-may-in' => '/assets/css/pages/cho-thue-may-in.css'),
-            'scripts' => array('cvn-cho-thue-may-in-js' => '/assets/js/pages/cho-thue-may-in.js'),
-            'localize' => static function ($handle) {
-                wp_localize_script($handle, 'cvnRentalSpecs', array(
-                    'ajaxUrl' => admin_url('admin-ajax.php'),
-                ));
-            },
-        ),
-        'scanner-rental' => array(
-            'label' => 'Cho thuê máy scan',
-            'styles' => array('cvn-cho-thue-may-scan' => '/assets/css/pages/cho-thue-may-scan.css'),
-        ),
-        'computer-rental' => array(
-            'label' => 'Cho thuê laptop, máy tính',
-            'styles' => array('cvn-cho-thue-laptop-may-tinh' => '/assets/css/pages/cho-thue-laptop-may-tinh.css'),
-        ),
-        'repair-service' => array(
-            'label' => 'Sửa chữa máy photocopy, máy in',
-            'styles' => array('cvn-dich-vu' => '/assets/css/pages/service.css'),
-        ),
-        'printer-refill' => array(
-            'label' => 'Bơm mực máy in',
-            'styles' => array('cvn-printer-refill' => '/assets/css/pages/printer-refill.css'),
-        ),
-        'returns' => array(
-            'label' => 'Đổi trả hàng',
-            'styles' => array('cvn-doi-hang' => '/assets/css/pages/doi-hang.css'),
-        ),
-        'privacy' => array(
-            'label' => 'Thông tin bảo mật',
-            'styles' => array('cvn-info-security' => '/assets/css/pages/info-security.css'),
-        ),
-        'consulting' => array(
-            'label' => 'Tư vấn giải pháp',
-            'styles' => array('cvn-tu-van-giai-phap' => '/assets/css/pages/tu-van-giai-phap.css'),
-        ),
-        'purchase-policy' => array(
-            'label' => 'Chính sách mua hàng',
-            'styles' => array('cvn-chinh-sach-mua-hang' => '/assets/css/pages/chinh-sach-mua-hang.css'),
-        ),
-        'recruitment' => array(
-            'label' => 'Tuyển dụng',
-            'styles' => array('cvn-tuyen-dung' => '/assets/css/pages/tuyen-dung.css'),
-            'scripts' => array('cvn-tuyen-dung-js' => '/assets/js/pages/tuyen-dung.js'),
+        'about' => array(
+            'label' => 'Giới thiệu',
+            'styles' => array('cvn-about' => '/assets/css/pages/about.css'),
         ),
         'contact' => array(
             'label' => 'Liên hệ',
             'styles' => array('cvn-contact' => '/assets/css/pages/contact.css'),
         ),
-        'about' => array(
-            'label' => 'Giới thiệu',
-            'styles' => array('cvn-about' => '/assets/css/pages/about.css'),
-            'scripts' => array('cvn-about-js' => '/assets/js/pages/about.js'),
-        ),
-        'office-repair' => array(
-            'label' => 'Sửa chữa và bảo trì thiết bị văn phòng',
-            'styles' => array('cvn-office-repair' => '/assets/css/pages/office-repair.css'),
-        ),
-        'office-rental' => array(
-            'label' => 'Tổng hợp cho thuê thiết bị văn phòng',
-            'styles' => array('cvn-office-rental' => '/assets/css/pages/office-rental.css'),
-            'scripts' => array('cvn-office-rental' => '/assets/js/pages/office-rental.js'),
-        ),
-        'printer-repair' => array(
-            'label' => 'Sửa chữa máy in',
-            'styles' => array('cvn-printer-repair' => '/assets/css/pages/printer-repair.css'),
+        'store-policies' => array(
+            'label' => 'Chính sách cửa hàng',
+            'styles' => array('cvn-store-policies' => '/assets/css/pages/store-policies.css'),
         ),
     );
 }

@@ -6,7 +6,7 @@
  * Giữ main query, product loop và hook của WooCommerce; bổ sung bộ lọc AJAX và
  * pagination hiện tại của child theme.
  *
- * @package CopiersVN
+ * @package Ishen_WordPress_Base
  */
 
 defined('ABSPATH') || exit;
@@ -17,6 +17,11 @@ $per_page = max(1, absint(wc_get_loop_prop('per_page')));
 ?>
 <div class="row">
     <div class="col large-12">
+        <?php
+        // Trang gốc lặp tên trang/danh mục trên lưới; H1 đã nằm trong banner.
+        $archive_title = is_product_category() ? single_term_title('', false) : woocommerce_page_title(false);
+        ?>
+        <p class="p-1796495816864"><?php echo esc_html($archive_title); ?></p>
         <?php
         do_action('flatsome_products_before');
         do_action('woocommerce_before_main_content');
